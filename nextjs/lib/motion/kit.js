@@ -10,8 +10,11 @@ export function startMotionKit() {
   const remeasure = () => {
   if (queued) return;
   queued = true;
-  requestAnimationFrame(() => { queued = false; measures.forEach(run); });
+  requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
   };
+  const realign = () => document.getAnimations().forEach(animation => {
+  if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
+  });
   window.motionKit = {
   live,
   box(element) {
@@ -38,10 +41,11 @@ export function startMotionKit() {
   });
   number();
   measures.add(number);
+  requestAnimationFrame(realign);
   new ResizeObserver(remeasure).observe(document.body);
-  document.fonts.ready.then(remeasure);
+  document.fonts?.ready.then(remeasure);
   addEventListener('load', remeasure);
-  window.motionReady = document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   })();
   (() => {
   const kit = window.motionKit;
@@ -75,8 +79,8 @@ export function startMotionKit() {
   const kit = window.motionKit;
   if (!kit.live) return;
   const at = element => {
-  const own = parseFloat(element.getAttribute('data-8b-enter'));
-  return own >= 0 && own <= 100 ? own / 100 : 0.88;
+  const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
+  return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
   };
   let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
   let queued = false;
@@ -93,22 +97,94 @@ export function startMotionKit() {
   addEventListener('scroll', queue, { passive: true });
   })();
   (() => {
+  const kit = window.motionKit;
+  if (!kit.live) return;
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync('.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}.line:not(:last-child){margin-bottom:0}.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  const sources = new WeakMap(), widths = new WeakMap();
+  const graphemes = typeof Intl.Segmenter === 'function'
+  ? text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment)
+  : text => [...text];
+  const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+  const split = element => {
+  const mode = element.getAttribute('data-8b-split');
+  if (sources.has(element)) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+  while (walker.nextNode()) texts.push(walker.currentNode);
+  let index = 0;
+  for (const node of texts) {
+  const fragment = document.createDocumentFragment();
+  for (const piece of node.data.split(/(\s+)/)) {
+  if (!piece) continue;
+  if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+  const word = span('w');
+  if (mode === 'chars') {
+  word.setAttribute('aria-hidden', 'true');
+  for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
+  } else {
+  word.textContent = piece;
+  if (mode === 'words') word.style.setProperty('--i', index++);
+  }
+  fragment.append(word);
+  }
+  node.replaceWith(fragment);
+  }
+  if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+  if (mode === 'lines') {
+  const lines = [];
+  let top = null;
+  for (const child of [...element.childNodes]) {
+  const probe = child.nodeType === 1 ? child : null;
+  const at = probe ? probe.getBoundingClientRect().top : top;
+  if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+  if (!lines.length) lines.push([]);
+  lines.at(-1).push(child);
+  }
+  lines.forEach((nodes, i) => {
+  const line = span('line'), inner = span('line__in');
+  line.style.setProperty('--i', i);
+  nodes[0].before(line);
+  inner.append(...nodes);
+  line.append(inner);
+  });
+  index = lines.length;
+  widths.set(element, element.clientWidth);
+  }
+  element.style.setProperty('--n', index);
+  };
+  const pending = [];
+  let busy = false;
+  const drain = () => {
+  if (busy) return;
+  const element = pending.shift();
+  if (!element) return;
+  busy = true;
+  setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+  };
+  const near = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (!entry.isIntersecting) return;
+  near.unobserve(entry.target);
+  pending.push(entry.target);
+  drain();
+  }), { rootMargin: '100% 0px 100% 0px' });
+  (document.fonts?.ready ?? Promise.resolve()).then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+  kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
+  if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
+  }));
+  })();
+  (() => {
   if (!window.motionKit.live) return;
   const sheet = new CSSStyleSheet();
   sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-  const seen = new Set(), loops = new Map();
-  const watch = new IntersectionObserver(entries => {
-  entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
-  loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
-  });
+  const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
+  const watched = new WeakSet();
   const scan = () => document.getAnimations().forEach(animation => {
   const element = animation.effect?.target;
-  if (!element || loops.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-  const section = element.closest('section,header,footer') || element;
-  loops.set(element, section);
+  if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
+  watched.add(element);
   watch.observe(element);
-  watch.observe(section);
   });
   scan();
   addEventListener('load', scan);

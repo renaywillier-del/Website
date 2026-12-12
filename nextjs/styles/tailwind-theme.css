@@ -2,43 +2,41 @@
    Each one points at the template's own custom property in tokens.css: change the token there, and the template and every
    Tailwind class that uses it change together. font-sans is the body font, so new parts get it by default. */
 @theme inline {
-  --color-neutral: var(--color-1);
-  --color-surface: var(--color-1);
+  --color-primary: var(--color-1);
+  --color-neutral: var(--color-2);
   --color-on-surface: var(--color-2);
-  --color-night: var(--color-2);
-  --color-primary: var(--color-3);
-  --color-tertiary: var(--color-4);
-  --color-secondary: var(--color-5);
-  --color-on-night: var(--color-6);
-  --color-white: var(--color-6);
-  --color-caption: var(--color-7);
-  --color-caption-on-night: var(--color-8);
-  --font-instrument-sans: var(--font-1);
-  --font-source-serif-4: var(--font-2);
+  --color-secondary: var(--color-3);
+  --color-hairline: var(--color-4);
+  --color-tertiary: var(--color-5);
+  --color-lake-blue: var(--color-6);
+  --color-surface: var(--color-7);
+  --color-ground-cold: var(--color-8);
+  --color-ground-hot: var(--color-9);
+  --font-source-serif-4: var(--font-1);
   --font-sans: var(--font-1);
 
   /* shadcn/ui's names (bg-background, text-muted-foreground, border-input, ring-ring...) and corner radius, mapped to
      this template. */
   --color-background: var(--color-1);
   --color-foreground: var(--color-2);
-  --color-card: var(--color-4);
+  --color-card: var(--color-7);
   --color-card-foreground: var(--color-2);
-  --color-popover: var(--color-4);
+  --color-popover: var(--color-7);
   --color-popover-foreground: var(--color-2);
   --color-primary-foreground: var(--color-2);
-  --color-secondary-foreground: var(--color-2);
-  --color-muted: color-mix(in srgb, var(--color-2) 7%, var(--color-1));
+  --color-secondary-foreground: var(--color-1);
+  --color-muted: var(--color-7);
   --color-muted-foreground: color-mix(in srgb, var(--color-2) 62%, var(--color-1));
-  --color-accent: color-mix(in srgb, var(--color-2) 7%, var(--color-1));
+  --color-accent: var(--color-7);
   --color-accent-foreground: var(--color-2);
   --color-destructive: var(--color-red-600);
-  --color-border: var(--color-2);
-  --color-input: var(--color-2);
+  --color-border: var(--color-4);
+  --color-input: var(--color-3);
   --color-ring: var(--color-2);
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
 }
 
 @layer base {
@@ -47,29 +45,29 @@
   :root {
     --background: var(--color-1);
     --foreground: var(--color-2);
-    --card: var(--color-4);
+    --card: var(--color-7);
     --card-foreground: var(--color-2);
-    --popover: var(--color-4);
+    --popover: var(--color-7);
     --popover-foreground: var(--color-2);
-    --primary: var(--color-3);
+    --primary: var(--color-1);
     --primary-foreground: var(--color-2);
-    --secondary: var(--color-5);
-    --secondary-foreground: var(--color-2);
-    --muted: color-mix(in srgb, var(--color-2) 7%, var(--color-1));
+    --secondary: var(--color-3);
+    --secondary-foreground: var(--color-1);
+    --muted: var(--color-7);
     --muted-foreground: color-mix(in srgb, var(--color-2) 62%, var(--color-1));
-    --accent: color-mix(in srgb, var(--color-2) 7%, var(--color-1));
+    --accent: var(--color-7);
     --accent-foreground: var(--color-2);
     --destructive: var(--color-red-600);
-    --border: var(--color-2);
-    --input: var(--color-2);
+    --border: var(--color-4);
+    --input: var(--color-3);
     --ring: var(--color-2);
-    --radius: 8px;
+    --radius: 0px;
   }
 
   /* Browser defaults cleared inside shadcn/ui components only (each carries data-slot), as its Preflight would; the
      template keeps the defaults it relies on. */
   :where([data-slot], [data-slot] *), :where([data-slot], [data-slot] *)::before, :where([data-slot], [data-slot] *)::after {
-    box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; border-color: var(--color-2);
+    box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; border-color: var(--color-4);
   }
   :where([data-slot]:is(button, input, select, optgroup, textarea), [data-slot] :is(button, input, select, optgroup, textarea)) {
     font: inherit; font-feature-settings: inherit; font-variation-settings: inherit; letter-spacing: inherit; color: inherit; border-radius: 0; background-color: transparent; opacity: 1;

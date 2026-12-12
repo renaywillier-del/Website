@@ -1,32 +1,36 @@
-import Nav from '@/components/sections/Nav';
-import Opening from '@/components/sections/Opening';
-import Pieces from '@/components/sections/Pieces';
-import Gold from '@/components/sections/Gold';
-import Bench from '@/components/sections/Bench';
-import Standin from '@/components/sections/Standin';
-import Stories from '@/components/sections/Stories';
-import Studio from '@/components/sections/Studio';
-import Faq from '@/components/sections/Faq';
-import Care from '@/components/sections/Care';
-import Contact from '@/components/sections/Contact';
+import A from '@/components/sections/A';
+import Header from '@/components/sections/Header';
+import Arrival from '@/components/sections/Arrival';
+import Round from '@/components/sections/Round';
+import Saunas from '@/components/sections/Saunas';
+import Steam from '@/components/sections/Steam';
+import Lake from '@/components/sections/Lake';
+import Day from '@/components/sections/Day';
+import Table from '@/components/sections/Table';
+import House from '@/components/sections/House';
+import Passes from '@/components/sections/Passes';
+import Questions from '@/components/sections/Questions';
+import Visit from '@/components/sections/Visit';
 import Footer from '@/components/sections/Footer';
 import Motion from '@/components/Motion';
 
 export default function Page() {
   return (
     <>
-      <Nav />
-      <main>
-        <Opening />
-        <Pieces />
-        <Gold />
-        <Bench />
-        <Standin />
-        <Stories />
-        <Studio />
-        <Faq />
-        <Care />
-        <Contact />
+      <A />
+      <Header />
+      <main id="main">
+        <Arrival />
+        <Round />
+        <Saunas />
+        <Steam />
+        <Lake />
+        <Day />
+        <Table />
+        <House />
+        <Passes />
+        <Questions />
+        <Visit />
       </main>
       <Footer />
       <Motion />

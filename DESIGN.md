@@ -1,212 +1,206 @@
 ---
 version: alpha
-name: "Jewelry template by 8B"
-description: "A jewelry website template for an independent goldsmith: pale grey page, coral, lilac and near-black bands, sans and serif headings. Free HTML template by 8B, MIT."
+name: "Sauna template by 8B"
+description: "A near-black lakeside bathhouse and day spa in a light serif, with copper for heat, lake blue for cold and fog over the photographs. Free HTML template by 8B, MIT."
 colors:
-  primary: "#e9736a"
-  secondary: "#cdcae8"
-  tertiary: "#8e8a75"
-  neutral: "#eeeef1"
-  surface: "#eeeef1"
-  on-surface: "#121014"
-  night: "#121014"
-  on-night: "#ffffff"
-  white: "#ffffff"
-  caption: "#5b5a63"
-  caption-on-night: "#aeacb6"
+  primary: "#0b0906"
+  secondary: "#9a948a"
+  tertiary: "#d0703f"
+  neutral: "#dcd8d1"
+  surface: "#15120e"
+  on-surface: "#dcd8d1"
+  hairline: "#2b2620"
+  lake-blue: "#8fb2b8"
+  ground-cold: "#091114"
+  ground-hot: "#1b0d07"
 typography:
   headline-display:
-    fontFamily: Instrument Sans
-    fontSize: 73.6px
-    fontWeight: 400
-    lineHeight: 1.04
-    letterSpacing: -0.025em
-  headline-lg:
-    fontFamily: Instrument Sans
-    fontSize: 65.6px
-    fontWeight: 400
-    lineHeight: 1.04
-    letterSpacing: -0.025em
-  headline-serif:
     fontFamily: Source Serif 4
-    fontSize: 1.03em
-    fontWeight: 400
-    lineHeight: 1.04
-    letterSpacing: -0.015em
-  title-lg:
-    fontFamily: Instrument Sans
-    fontSize: 25.6px
-    fontWeight: 400
-    lineHeight: 1.12
-    letterSpacing: -0.015em
-  display-step:
-    fontFamily: Instrument Sans
-    fontSize: 105.6px
-    fontWeight: 650
-    lineHeight: 0.95
-    letterSpacing: -0.035em
-  body-md:
-    fontFamily: Instrument Sans
-    fontSize: 16.5px
+    fontSize: 96px
+    fontWeight: 300
+    lineHeight: 1.02
+    letterSpacing: -0.02em
+  headline-lg:
+    fontFamily: Source Serif 4
+    fontSize: 66px
+    fontWeight: 300
+    lineHeight: 1.08
+    letterSpacing: -0.012em
+  title-md:
+    fontFamily: Source Serif 4
+    fontSize: 36px
+    fontWeight: 300
+    lineHeight: 1.15
+    letterSpacing: -0.01em
+  body-lg:
+    fontFamily: Source Serif 4
+    fontSize: 21px
     fontWeight: 400
     lineHeight: 1.5
-  label-sm:
-    fontFamily: Instrument Sans
-    fontSize: 13.5px
+  body-md:
+    fontFamily: Source Serif 4
+    fontSize: 16px
     fontWeight: 400
-    lineHeight: 1.42
+    lineHeight: 1.75
+  body-sm:
+    fontFamily: Source Serif 4
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.65
     letterSpacing: 0.005em
+  label-md:
+    fontFamily: Source Serif 4
+    fontSize: 11.5px
+    fontWeight: 500
+    lineHeight: 1.45
+    letterSpacing: 0.2em
   button:
-    fontFamily: Instrument Sans
-    fontSize: 15.5px
+    fontFamily: Source Serif 4
+    fontSize: 12px
     fontWeight: 500
     lineHeight: 1
-  button-serif:
+    letterSpacing: 0.2em
+  wordmark:
     fontFamily: Source Serif 4
-    fontSize: 17px
-    fontWeight: 400
+    fontSize: 15px
+    fontWeight: 500
     lineHeight: 1
+    letterSpacing: 0.42em
 rounded:
   none: 0px
-  panel: 40px
-  field-area: 26px
-  question: 34px
-  full: 9999px
 spacing:
-  gutter: 30px
-  gap: 16px
-  section-y: 150px
-  section-y-min: 80px
-  pill-height: 56px
+  gutter: 64px
+  section-padding: 200px
+  rail-width: 48px
+  rail-gap: 112px
+  header-padding: 18px
+  field-height: 48px
+  panel-padding: 48px
 components:
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.night}"
-    typography: "{typography.button}"
-    rounded: "{rounded.full}"
-    padding: 0 34px
-    height: 58px
-  button-outline:
-    backgroundColor: transparent
+    backgroundColor: "transparent"
     textColor: "{colors.on-surface}"
-    rounded: "{rounded.full}"
-    padding: 0 26px
+    typography: "{typography.button}"
+    rounded: "{rounded.none}"
+    padding: 14px 26px
     height: 48px
-  button-fused:
-    backgroundColor: "{colors.night}"
-    textColor: "{colors.white}"
-    typography: "{typography.button-serif}"
-    rounded: "{rounded.full}"
-    height: 60px
-  badge-outline:
-    textColor: "{colors.night}"
-    rounded: "{rounded.full}"
-    padding: 0 18px
-    height: 40px
-  panel-coral:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.night}"
-    rounded: "{rounded.panel}"
-    padding: 72px
-  panel-night:
-    backgroundColor: "{colors.night}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.panel}"
-    padding: 44px
-  price-pill:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.night}"
-    typography: "{typography.title-lg}"
-    rounded: "{rounded.full}"
-    padding: 10px 32px
-    height: 76px
-  question-row:
-    textColor: "{colors.night}"
-    typography: "{typography.title-lg}"
-    rounded: "{rounded.question}"
-    height: 68px
-  input-field:
-    textColor: "{colors.white}"
+  button-primary-hover:
+    backgroundColor: "{colors.neutral}"
+    textColor: "{colors.primary}"
+    typography: "{typography.button}"
+    rounded: "{rounded.none}"
+    padding: 14px 26px
+    height: 48px
+  nav-link:
+    textColor: "{colors.on-surface}"
+    typography: "{typography.label-md}"
+    height: 32px
+  link-line:
+    textColor: "{colors.on-surface}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.full}"
-    padding: 0 22px
-    height: 52px
+    height: 44px
+  icon-button:
+    backgroundColor: "transparent"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.none}"
+    height: 48px
+  input-field:
+    backgroundColor: "transparent"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.none}"
+    height: 48px
+  panel-form:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.none}"
+    padding: 48px
+  pass-row:
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-sm}"
+    padding: 28px 0 32px
 ---
+
+# Brume: sauna and bathhouse template
 
 ## Overview
 
-Oriel is a one-page website for an independent goldsmith who sells by appointment: rings, bands and remade family gold. The one idea is a pale grey page cut into full-width, square-edged bands of different grounds (coral inside a rounded opening panel, then near-black, khaki and lilac between grey bands), so the scroll feels like opening a series of jewellery boxes. Every section heading speaks twice, in a sans line and a serif line. Photos and facts live in circles and pills. It feels warm and exact. All names, prices and addresses in the file are invented demo content.
+Brume is a one-page site for a lakeside sauna and bathing house or day spa that sells timed passes. The idea is temperature as the whole language: heat is copper, cold is lake blue, and the ground of the rooms section warms from the jetty to the smoke sauna. Everything else is restrained: a near-black ground, warm light grey type in one light serif, hairline rules and wide margins. It should feel quiet and a little damp, like the minutes after the lake. All names, prices, hours and the address in the demo are invented.
 
 ## Colors
 
-The page uses eight colours, all defined once in `:root`, and each band owns one.
+- **Primary (#0b0906):** the page ground, the menu overlay, the solid header bar and the text colour on a button once it fills.
+- **Neutral / on-surface (#dcd8d1):** body and heading text, button borders and fills, focus outlines and the soft fog patches.
+- **Secondary (#9a948a):** rail labels, field labels, captions, small notes and form field underlines.
+- **Hairline (#2b2620):** the one-pixel rules between steps, dishes, questions and passes, and the borders of the form panel and the menu button.
+- **Tertiary / copper (#d0703f):** heat only: the hot readings, hot temperatures, the lit hour, the open pass band and its marker, the glow behind the statement.
+- **Lake blue (#8fb2b8):** cold only: the cold reading, the cold temperature, the start of each temperature line, the cold and dawn tints.
+- **Surface (#15120e):** the request form panel, photo placeholders and dropdown options.
+- **Ground-cold (#091114) and ground-hot (#1b0d07):** the sauna section's ground, a blue-black at the first room that turns into a brown-black at the last.
 
-- **primary, coral `#e9736a`:** the opening panel, the filled buttons, the free-cleaning price pill, the piece prices on night, the dot after the wordmark, the "You" circle in the makers section and the plus of an opened question.
-- **neutral and surface, `#eeeef1`:** the page background and the nav bar once it floats.
-- **night, `#121014`:** body text, the pieces, makers, menu and footer grounds, the middle story card, the booking form, the small fused pills of the photo caption and the contact facts, and the rules in the sittings list. It is also the button text on coral.
-- **tertiary, khaki `#8e8a75`:** the sittings ground, the first story card and the empty backing behind photos.
-- **secondary, lilac `#cdcae8`:** the stand-in offer, the third story card and the care prices.
-- **white `#ffffff`:** text on night, the fused photo pills, the price pills and an opened question.
-- **caption `#5b5a63`:** small text in the metal rows and price pills, and the empty frames of the pieces strip.
-- **caption-on-night `#aeacb6`:** secondary text on near-black: piece lines, makers' roles, footer labels and the form status line.
+Body text needs 4.5:1 contrast on these grounds; do not lower the greys.
 
 ## Typography
 
-Instrument Sans is the working face: headings in regular weight, body text, labels, buttons and form fields. It loads as a variable font with a width axis, which the page uses for one trick: the five sitting names and the footer wordmark are set at weight 650 and change width on scroll. Source Serif 4 is the second voice. It sets the second line of every section heading in upright regular, slightly larger than its sans neighbour, and the opening button in italic.
+**Source Serif 4** is the only family, one variable file covering weights 300 to 600 (400 and 500 are used besides 300), with a Georgia fallback matched in size. A serif in a light weight gives the page its calm and makes the uppercase labels read as signage.
 
-- Section headings are two stacked lines, `headline-lg` in sans and `headline-serif` below. They range from about 38px on phones to 66px on desktop; the opening h1 reaches 74px.
-- Titles of pieces, questions and prices use `title-lg`, 21px to 26px.
-- Sitting names use `display-step`, up to 105px, never wrapped, sized from their character count through `--len`.
-- Body text is 15px to 16.5px; captions are 13.5px. Nothing is uppercase.
+- **headline-display:** the first-screen heading, `clamp(44px, 6.4vw, 96px)`, weight 300, tight tracking. The statement lines use up to 92px and are sized by the character count in `--len`.
+- **headline-lg:** section headings, `clamp(34px, 4.4vw, 66px)`, always stacked in two or three lines.
+- **title-md:** step, room and pass names, `clamp(26px, 2.5vw, 36px)`.
+- **body-lg:** leads and menu names, `clamp(18px, 1.45vw, 21px)`.
+- **body-md:** running text, 16px with a loose 1.75 line height.
+- **body-sm:** captions, facts and notes, 14px in the secondary grey.
+- **label-md:** the uppercase tracked labels, 11.5px at weight 500 and 0.2em tracking; rails go to 0.26em and the wordmark to 0.42em.
+- **button:** 12px uppercase at 0.2em.
+
+Headings are sentence case and never bold; only labels are uppercase.
 
 ## Layout
 
-The page is full width with no max-width container. Side gutters are `--space-1`, 14px on phones to 30px on desktop, and bands are padded 80px to 150px top and bottom. Inside a band the usual split is a narrow heading column and a wide content column (0.85fr and 1.15fr), and the intro and questions columns stay sticky while their lists scroll. The makers grid is five columns and the footer four; the pieces are a five-column grid only when the strand scene is off (reduced motion, no scroll-driven animation support or no JavaScript), dropping to three columns below 1024px and two on phones. Below 860px the makers take three columns; split bands become one column and sticky intros turn static. Below 1024px the sitting rows keep their number, name and round photo and move the description under the name.
+Every full section is a two-column grid: a 48px rail on the left that holds a vertical uppercase label and stays sticky while the section scrolls, then the content. The gap is fluid up to 112px. Side padding is `clamp(20px, 4.4vw, 64px)` and section padding `clamp(104px, 14vw, 200px)`; there is no fixed page width, so text blocks set their own limits (40 to 60 characters). Headings stack in lines with the second line indented by 1.4em. Rows of facts (four rooms, five dishes, three passes, six questions) are separated by hairlines; the six hours of the day are spaced, not ruled.
+
+At 1023px and below the top links fold into a menu button and overlay. At 900px the two-column sections stack, the round's photo frame sticks above its steps at 40vh, and the room photos shrink to a small column. At 700px the rail narrows to 14px and the house photo uses six boards instead of ten. At 480px the form and facts become single columns.
 
 ## Elevation & Depth
 
-Depth comes from colour fields and overlap, not shadow. The only shadow, `0 14px 34px -16px` in night at 45%, belongs to the floating nav bar. The three story cards are sticky and stack, each sliding over the one before it. Round photos fuse to their pills through a concave neck, so a photo and a text read as one object.
+There are no shadows and no rounded cards. Depth is made with layers: photographs stacked and clipped, a fog veil sliding over the lake, soft-light tints in copper and blue over the photos, and the sticky stages that hold a picture while the text passes. Colour fields change instead of lifting: the sauna ground warms with scroll.
 
 ## Shapes
 
-Everything is soft. Buttons, badges, price pills, fields and the nav bar are fully rounded. The bands themselves are square-edged; the opening panel, the story cards, the booking form and the rectangular photos use a 22px to 40px radius that scales with the viewport. Question rows round at 34px and the message box at 26px. Photos appear as tall pill-ended frames in the pieces strip and the stand-in, circles for people, sittings and the metal rows (fused to their text pills), and rounded rectangles in the stories and the contact block.
+Corners are square on buttons, fields, the form panel and photos. Lines are 1px hairlines; the temperature track is 3px and the pass bands 12px high. The only curves are the elliptical fog patches over the lake. Photos are cropped to portrait (3:4, 4:5), landscape (3:2, 5:4, 16:7.5) or wide, and kept dark and warm.
 
 ## Components
 
-- **button-primary:** coral pill with night text. On hover its label slides left and a night circle grows from the right edge.
-- **button-outline:** the Menu, Price Guide and Read Our Questions buttons, a 1px outline pill with 14px medium text and the same hover circle.
-- **button-fused:** the opening call to action, a night pill in serif italic with a round icon fused to it; on hover the circle slides a little away and the neck stretches. The header call button uses the same shape in the sans with the founder's photo in the circle.
-- **badge-outline:** the six "what to bring" chips in the opening panel, 14px regular text in a 1px outline.
-- **panel-coral, panel-night:** the rounded slabs for the opening and the stories; the middle story and the booking form use night.
-- **price-pill:** a white pill with a service and its price; the free pill is coral.
-- **question-row:** a native details element with a round plus that turns to a cross when open.
-- **input-field:** pill fields on the night form with a 1px outline in the text colour.
+- **button-primary:** a 48px-high outlined box with an uppercase label. On hover a light fill rises from the bottom over 0.7s and the label turns to the ground colour.
+- **nav-link:** small uppercase links with an underline that draws in on hover.
+- **link-line:** a 48px rule beside a 16px label; on hover the rule lengthens and the label slides 24px right.
+- **icon-button:** a 48px square with a hairline border and a two-line menu glyph, with a soft glow on hover.
+- **input-field:** no box, only a 1px bottom border in the secondary grey, 17px text, 48px high.
+- **panel-form:** the request form on the surface colour with a hairline border and fluid padding up to 48px.
+- **pass-row:** a name, a line, a price and a link, over a 12px track whose band sits on a 08 to 22 axis.
 
 ## Motion
 
-The page uses no animation library: CSS scroll-driven animations (`animation-timeline: view()`), the `data-8b-motion` effects and a small inline motion kit, which also smooths mouse-wheel scrolling. A gate script in the head turns the motion on only when the browser supports scroll-driven animations and reduced motion is off. The idea is that each band performs as it reaches the reading line, tied to the scrollbar: apart from the opening's load-in, every effect is scrubbed and runs backwards when you scroll back up.
+CSS scroll-driven animations and a small inline motion kit, with no JavaScript libraries. A gate script in the head turns the motion on only where the browser supports scroll-driven animation and reduced motion is off; the kit adds smooth wheel scrolling, the reveal triggers, the letter split of the closing name and the few checks CSS cannot make (the lit hour, the open pass). The one idea: scroll is time and temperature. Scenes are tied to the scroll position, and one-off reveals fire once.
 
-- **Opening:** on load the coral panel grows from slightly smaller and its children rise in turn, about 0.9 seconds each. Nothing moves on scroll.
-- **Pieces:** the section is held on screen with CSS sticky, its height set by the script to one screen plus the strand's length, and the five frames travel sideways as one strand. Frames rise toward the middle and drop and tilt up to 8 degrees at the edges, while each photo slides inside its frame.
-- **Metal, sittings, stand-in, stories, questions, care and contact headings:** the two heading lines slide in from opposite sides. In the metal rows, the stand-in points and the contact facts each round part starts smaller and tucked into its pill, then slides out to full size.
-- **Sittings:** as each row crosses the reading line the name widens from narrow and light to wide and bold, and the round photo grows from about half size, then both relax. The script stacks four renderings of each name at set width and weight values and cross-fades them, so no text is laid out while you scroll.
-- **Stand-in and contact photos:** the frame opens from a rounded inset to full size while the image settles.
-- **Stories:** each card shrinks to 92 percent as the next covers it.
-- **Makers:** held in a section 240 percent of the screen tall; the circles start as a small cluster and spread into a row, then names and roles fade in.
-- **Care:** eight pills start scattered and tilted and settle into one block.
-- **Footer:** the wordmark stretches from its width at the narrowest setting of the width axis (75) to full width (100) as it enters; the script measures those widths and the CSS scales the line.
+- **Opening:** on load the lake settles from a slight zoom, three fog patches drift in loops and the heading rises. On scroll the lake stays put while the text leaves, a veil climbs and a rest-room photo comes up from dark; three small photos then rise by different distances.
+- **Round:** a clipped frame of three photos in thirds opens to each in turn under copper and blue soft-light tints.
+- **Rooms:** temperature lines draw out to their values; the ground shifts from ground-cold to ground-hot.
+- **Statement:** a glow rises and each line swells from weight 300 to 560 and turns copper.
+- **Day:** a held photo (CSS sticky) cross-fades from morning to night while the hour at mid-screen turns copper.
+- **House and passes:** photo boards slide into line (ten on wide screens, six on phones); a copper marker crosses the hours axis and lights each pass it is inside.
+- **Reveals:** text fades up 26px over 1.1s with a 0.09s stagger, and a blur on wide screens with a mouse; rules draw over 1.3s. Interface easing is `cubic-bezier(.2, .7, .1, 1)`.
 
-With reduced motion on, or without scroll-driven animation support (Firefox today), the smooth wheel, the opening entrance and every scroll effect are off and the page reads as normal stacked sections: the pieces as a grid, the sitting names at full width and weight, the makers in their row, the care pills in one block and the wordmark at full width. Three things stay: the story cards still stack, because they are sticky in plain CSS; the nav still hides on scroll down and returns on scroll up, and hover and open transitions on buttons, nav, fields and questions still run. Keep the gate script, the section ids, the `data-8b-*` attributes and three story cards (their sticky offsets and the scene are written for three), and keep each `--len` equal to its name's character count. Add no animation library.
+Without scroll-driven support (Firefox today) the scroll scenes, reveals and smooth wheel are off and each section shows its finished layout: the round as a triptych, the morning lake behind the hours, every pass band at rest, the closing name whole. The opening load-in and the fog loop are plain CSS and still play there. With reduced motion all of it is off and the page reads as a still layout; hover fills, underlines and the header's hide-on-scroll still work. A room's temperature line rests at its `data` value but runs to its inline `--saunas-span-sa-line-clippath-to-2` while the motion plays: change both.
 
 ## Do's and Don'ts
 
-- Do give every heading two voices: a sans line, then a serif line below it.
-- Do give each band one ground from the eight colours and let colour, not shadow, separate sections.
-- Do keep coral as the only accent and use it for buttons, prices and dots.
-- Do keep photos and facts in circles, pills and rounded frames.
-- Do reset `--len` whenever a sitting name or the wordmark changes.
-- Don't add square corners, cards with drop shadows or a second accent colour.
-- Don't add gradients or a third typeface.
-- Don't uppercase headings or add wide tracking to them.
-- Don't add a cart or checkout; the buttons lead to questions, prices, the phone or the booking form.
-- Don't add motion that plays by itself; after the opening's load-in, scroll position drives everything.
+- Do keep the page dark and let copper mean heat and blue mean cold, nothing else.
+- Do keep headings at weight 300 and labels small, uppercase and widely tracked.
+- Do keep corners square and borders to 1px hairlines.
+- Do keep photos dark and warm, and replace them with photos of the same shape.
+- Don't add shadows, rounded cards, coloured buttons or a second typeface.
+- Don't use copper or blue as decoration where there is no temperature to show.
+- Don't add parallax or fade effects to scenes that have their own scrubbed motion.
+- Don't lower the grey text below 4.5:1 contrast on the ground.
+- Don't change a line's text without setting its `--len`.

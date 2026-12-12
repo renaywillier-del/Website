@@ -3,13 +3,13 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: "Oriel — Goldsmiths on Tanner's Wynd, Edinburgh",
-  description: "Oriel remakes the gold you already own into new rings, bands and earrings, at one bench in Edinburgh, with you sitting beside it.",
+  title: "Brume — sauna and bathing house on Ellery Water",
+  description: "Brume is a day spa with four saunas and a cold lake on the north shore of Ellery Water. Heat, cold and the quiet after — book a morning, a full day or an evening.",
   generator: "8B Templates",
   openGraph: {
     type: 'website',
-    title: "Oriel — Goldsmiths on Tanner's Wynd, Edinburgh",
-    description: "Oriel remakes the gold you already own into new rings, bands and earrings, at one bench in Edinburgh, with you sitting beside it.",
+    title: "Brume — sauna and bathing house on Ellery Water",
+    description: "Brume is a day spa with four saunas and a cold lake on the north shore of Ellery Water. Heat, cold and the quiet after — book a morning, a full day or an evening.",
     // Placeholder: put your own 1200x630 preview here (or add app/opengraph-image.png).
     images: ["https://your-domain.example/preview.png"]
   },

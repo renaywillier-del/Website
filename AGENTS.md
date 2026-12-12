@@ -1,64 +1,61 @@
-# AGENTS.md: jewelry website template
+# AGENTS.md: sauna website template
 
-One-page website for a goldsmith who remakes old gold into custom rings and jewellery. One file, `index.html`, with inline CSS and scripts, no JavaScript libraries: the scroll motion is CSS scroll-driven animations plus a small inline motion kit; no build step, and none is needed for copy, colour or photo edits. A GSAP build of the same page is `index.gsap.html` (GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr): edit one of the two, not both.
+One-page website for a sauna and bathing house or day spa with a lake, timed passes and a booking request form. One file, `index.html`, with inline CSS and scripts, no JavaScript libraries: the scroll motion is CSS scroll-driven animations plus a small inline motion kit; no build step, and none is needed for copy, colour or photo edits. A GSAP build of the same page is `index.gsap.html` (GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr): edit one of the two, not both.
 
 ## Files
 Edit these files, not a page fetched by URL (that arrives as a summary).
 ```bash
-curl -LO https://raw.githubusercontent.com/8bsite/jewelry-website-template/main/index.html
-curl -LO https://raw.githubusercontent.com/8bsite/jewelry-website-template/main/AGENTS.md
-curl -LO https://raw.githubusercontent.com/8bsite/jewelry-website-template/main/LICENSE
-curl -LO https://raw.githubusercontent.com/8bsite/jewelry-website-template/main/CREDITS.md
+curl -LO https://raw.githubusercontent.com/8bsite/sauna-website-template/main/index.html
+curl -LO https://raw.githubusercontent.com/8bsite/sauna-website-template/main/AGENTS.md
+curl -LO https://raw.githubusercontent.com/8bsite/sauna-website-template/main/LICENSE
+curl -LO https://raw.githubusercontent.com/8bsite/sauna-website-template/main/CREDITS.md
 ```
 Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- The wordmark in the footer sets its size from style="--len:5", the number of characters of the name. The coral dot after the name is a separate span, repeated in the header.
-- The five bench step names carry an inline --len each (12, 13, 11, 13, 18, the character counts of the names); change them when you rename a step. With motion on, scene-script:bench wraps each name in a .bn__heat span and adds three aria-hidden copies at narrower and lighter settings of the width and weight axes, so keep the name as plain text.
-- The fused photo-and-pill rows of the metal section and the stand-in points (m-fuse-2) get their neck from CSS variables and from atom-script:m-fuse-2, which measures the pill height against the round photo; keep the orb, neck and pill elements in that order. The smaller near-black pills (m-fuse: the photo caption and the contact facts) use the same order without the script.
-- The strand of pieces needs its photos wider than their frames (with motion on, the scene styles the images at 124% width), so use images that can be cropped sideways. The script measures the strand, so the number of pieces can change.
-- Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #eeeef1 (page background and the nav bar once it floats), `--color-2` #121014 (text, the pieces, makers, menu and footer grounds, the middle story card, the booking form, the small fused pills of the contact facts and the photo caption, rules in the sittings list), `--color-3` #e9736a (the opening panel, buttons, the free-cleaning pill, piece prices, the logo dot, the 'You' circle, the open question's plus), `--color-4` #8e8a75 (the sittings ground, the first story card, the empty backing of photos), `--color-5` #cdcae8 (the stand-in and care grounds, the third story card), `--color-6` #ffffff (text on dark grounds, the fused photo pills, price pills, an opened question), `--color-7` #5b5a63 (small text in the metal rows, care prices, the empty frames of the pieces strip), `--color-8` #aeacb6 (secondary text on near-black: piece lines, makers' roles, footer labels, the form status line); body text needs 4.5:1 contrast.
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- `style="--len:N"` = characters in that display line, spaces included: `Water on the stones.` is 20, `A breath of heat` is 16, `rolls off the ceiling` is 21, `and the room` is 12, `goes quiet.` is 11, `Brume` is 5.
+- Each sauna row's line has two lengths: at rest it comes from the temperature's data value (value as a percent of the track, set by section-script:saunas), and while the motion plays the line runs to the row's inline --saunas-span-sa-line-clippath-to-2, which is 100 minus that value in percent. Change both, keep values between 0 and 100, and keep the visible text in step.
+- The five statement lines each carry style="--len:N", the number of characters with spaces and punctuation, which sets the font size so the line fits the width. Change N when you change a line.
+- The passes read data-from and data-to (hours on a 24-hour clock, axis 08 to 22) for their bands and for the marker scene. The axis labels are separate text.
+- The rest, round and day photos are stacked layers (heat over cold over rest; morning under night) moved by their scenes, so replace them with photos of the same shape and keep the order. The three small photos on the second screen rise by distances written in the scene:arrival keyframes; their data-depth attributes are not read.
+- Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #0b0906 (page ground, the menu overlay, the solid header, text on a filled button when hovered), `--color-2` #dcd8d1 (body and heading text, button borders and hover fills, focus outlines, fog patches), `--color-3` #9a948a (section rails, field labels, captions, small notes, form field underlines), `--color-4` #2b2620 (hairlines between steps, dishes, questions and passes; borders of the form panel and menu button), `--color-5` #d0703f (copper for heat: hot readings and temperatures, step meta, line ends, the lit hour, open pass bands, the pass marker, the statement glow), `--color-6` #8fb2b8 (lake blue for cold: cold readings and temperatures, the start of the temperature lines, the cold and dawn tints, one fog patch), `--color-7` #15120e (the request form panel, photo placeholders and the dropdown option backgrounds), `--color-8` #091114 (cold end of the sauna section's ground, a blue-black), `--color-9` #1b0d07 (hot end of the sauna section's ground, a brown-black); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
 - Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
-- `data-8b-placeholder` (og-image, favicon, phone, email, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).
-- Price Guide button in the header: now #care; owner's target: your price list page, or keep it on the care and prices section.
-- Talk To A Goldsmith button in the header: now a tel: link to the studio phone, labelled with the founder's name; owner's target: your own number and the name of the person who answers.
-- Book A Free Valuation button in the first screen: now #contact; owner's target: your booking calendar URL, or keep it on the form.
-- Read Our Questions button in the gold section: now #faq; owner's target: keep it, or point to a longer sourcing page.
-- Ask About A Stand-In button in the proposing section: now #contact; owner's target: your enquiry form or an email link.
-- Request A Time button of the Book A Visit form: now action="#" with method post; a script checks the name and email, clears the form and shows a thank-you line, nothing is sent; owner's target: your form endpoint (Formspree, Netlify Forms) or your own handler; drop the preventDefault in section-script:contact when you do.
-- Email us link in the contact block and the email in the footer: now mailto links to the studio address; owner's target: your studio address.
-- The form in `#contact` (fields `name`, `email`, `phone`, `topic`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
-- The name Oriel (any letter case); the favicon letter and colours in `<link rel="icon">`.
-- Photos (26, Unsplash: navigation 1, studio 4, opening 1, pieces 5, gold 3, bench 5, standin 1, stories 6, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
+- `data-8b-placeholder` (og-image, favicon, phone, email, form, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).
+- Book a day buttons in the bar, the opening and the footer, the Come and see it link in the house section, and the pass links Book a morning, Book a full day and Book an evening: now the #visit anchor (the request form); owner's target: your online booking page, or keep #visit once the form is connected.
+- Send request button in the form: now does not send anything: the form action is #, and section-script:visit checks the required fields, shows the thank-you or error line and resets the form; owner's target: a form service (Formspree, Netlify Forms), your own endpoint, or a link to your booking system.
+- Instagram link in the footer: now https://instagram.com/ (the Instagram home page); owner's target: your Instagram profile, or remove it.
+- Phone and email links in the contact details and the footer: now tel: and mailto: placeholders; owner's target: your real phone number and email address.
+- The form in `#visit` (fields `date`, `guests`, `pass`, `name`, `email`, `note`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
+- The name Brume (any letter case); the favicon letter and colours in `<link rel="icon">`.
+- Photos (20, Unsplash: opening 5, ritual 3, rooms 4, statement 1, lake 1, schedule 2, kitchen 3, house 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.
 
 ## Ask the owner for
 All demo text, never to be invented:
-- Starting prices: engagement rings from £1,450, wedding bands from £420, earrings from £260, signet rings from £680, pendants from £340; the £60 stand-in ring credit (pieces, proposing).
-- Service prices: resizing from £45, restringing from £55, re-plating £60, chain repair from £35, re-setting from £80, engraving from £40, insurance valuation £50, free cleaning and claw check for life (care).
-- Process claims: six to eight weeks (four for wedding bands), a free valuation in about twenty minutes, five sittings, two approval visits per commission (opening, bench, FAQ).
-- Metal and hallmark claims: gold returned as your own metal, 9, 14 or 18 carat, recycled grain from a British refiner, hallmarks from the Edinburgh Assay Office, stones traceable to the mine (gold, FAQ): all must be true for the new business.
-- People: Isla Gowan (founder, answers the header call button), Tam Rennie (thirty years setting stones), Morag Baird (front desk), Calum Shaw (third-year apprentice); the portraits are stock photos (studio).
-- Customer stories: Eilidh of Portobello, Graham of Stockbridge and Priya of Leith, their quotes and the three before and after stories, with stock photos as the pieces (stories).
-- Opening hours: Tuesday to Saturday 10:00 to 17:30, Thursday until 19:00; visits by appointment (menu, contact, footer).
-- Location: the studio address and postcode, the street named in the contact heading "To Tanner's Wynd" and the city, Edinburgh (menu, contact, footer, hallmark mention).
-- Company line: "Oriel Goldsmiths Ltd. Registered in Scotland." (footer): put in your legal name and registration.
-- Gold buying: "We do, at the day's rate" with a written figure (FAQ): confirm you offer it.
-- Contact responses: "Morag will email you within a working day with two or three times" (the form's thank-you line).
-- Phone and email placeholders in the header, menu, FAQ, contact and footer: put in your own.
+- Passes and prices: Morning 08:00-12:00 £38, Full day 08:00-22:00 £64 including lunch, Evening 17:00-22:00 £42 (passes, form options); every pass includes a robe, towels, all four saunas, the lake and tea.
+- Menu prices: soup £9, smoked trout £14, rye and butter £5, birch-leaf tea £3, sea-buckthorn tonic £4 (kitchen).
+- Temperatures and capacities: lake 4-16 °C, herb steam 48 °C with 10 seats, window sauna 80 °C with 14 seats, smoke sauna 95 °C with 8 seats; the readings Sauna 86° and Lake 7° (opening, footer, rooms). The hero and the passes say four saunas, while the rooms list three heated rooms and the jetty: make them agree.
+- Hours and closures: daily 08:00-22:00, smoke sauna Thursday to Sunday from 15:00 heated for six hours, closed 24-25 December; the day's timetable (opening, rooms, schedule, contact, footer).
+- The lake: Ellery Water, springs-fed, ladder depth 3.5 m, a 64-metre boardwalk, an ice channel from December to March, a lifeguard at weekends (rooms, lake).
+- Getting there: forty minutes by train from the city to Holm, a shuttle of six minutes or a shore path of twenty-five, parking for twelve cars (contact, footer).
+- Address: "Example Lane 1, Holm, on Ellery Water" (contact, footer, menu overlay); the phone +44 20 0000 0000 and hello@brume.example are placeholders.
+- Rules and policies: no phones past the changing room, mixed bathing except women-only Tuesday evenings, under-16s free with an adult on weekend mornings, gift cards valid for a year (opening, faq, passes).
+- Hosted rounds: a host walks first-timers through the round at ten and at three; the sauna masters pour every twenty minutes with birch, mint or tar (faq, statement, schedule).
+- Health advice: pregnancy and heart conditions should ask a doctor first (faq).
+- Company facts: "Ten years on", the Brume Baths name in the copyright, and charred larch, alder and aspen, wood from the owner's forest (opening, house, footer).
+- Food sources: a smokehouse, a baker in the village who sends bread at seven, pickles from the cellar (kitchen, schedule).
 
 ## Known limits
-- Without JavaScript the Menu button cannot open the overlay; the footer links stay reachable. The questions are native details and open without it.
-- The booking form is a demo: with JavaScript it only checks the name and email, clears itself and shows the thank-you line; without it the form posts to #.
-- The pieces section holds the screen for about four item widths of scroll and the studio section for about 1.4 screens, which is long on short laptop screens.
-- On phones the stacking story cards are compressed into a smaller layout with a small came-in photo; long stories may be tight.
-- The story stack is written for three cards: the sticky offsets of cards 2 and 3 are :nth-child rules, and scene:stories ties each card's shrink to the next card by its surface class (m-surface, m-surface-2, m-surface-4). A fourth card needs its own offset and scene rules.
-- Without scroll-driven animation support (Firefox today) and with reduced motion, the load-in, the scroll motion and the smooth wheel are off: the pieces sit in a five-column grid (three below 1024 px, two on phones), the sitting names rest wide and bold with full-size photos, the makers show in their row, the care pills in one block and the wordmark at full width. The story cards still stack without shrinking, and the nav still floats and hides on scroll.
+- Without JavaScript the menu button does nothing and the five top links are hidden on narrow screens; the footer repeats The round, Saunas, A day, Passes and Questions. Without JavaScript the temperature lines also stay empty and all three pass bands span the whole 08 to 22 axis.
+- The form does not send anything yet: the action is # and the thank-you line comes from a script.
+- While the motion runs, the opening, the round and the day use held stages (CSS sticky) with layers tied to the scroll (fog, photos, tints) and a 100vh stage, so on very short windows the held frame can crop its photo.
+- Without scroll-driven animation support (Firefox today) the scroll scenes, the reveals and the smooth wheel are off and each section shows its finished layout: the round as a triptych, the morning lake behind the six hours, the lines at their temperatures, no pass lit, the closing name as one word. The opening load-in and the fog drift are plain CSS and still play. With reduced motion on, nothing moves on its own; the header hide-on-scroll and the hover states keep working.
+- Counts fixed in CSS: the round has three steps and three photos (data-8b-fixed), the passes board three passes (data-8b-fixed), and the statement's five lines are each timed by their own :nth-of-type rule in scene:steam-wave, so a sixth line would not swell.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Oriel left only in class names.
+375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Brume left only in class names.
